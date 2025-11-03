@@ -1,0 +1,60 @@
+ {blogs.map((blog, index) => (
+            <div
+              key={index}
+              className="bg-white shadow-md rounded-lg overflow-hidden transition-transform transform hover:scale-105 duration-300"
+            >
+              {/* Blog Cover Image */}
+              <img
+                src={
+                  blog.coverImageURL.length > 0
+                    ? blog.coverImageURL[0]
+                    : "https://via.placeholder.com/400"
+                }
+                alt={blog.title}
+                className="h-48 w-full object-cover"
+              />
+
+              {/* Blog Content */}
+              <div className="p-6">
+                {/* Blog Title */}
+                <h2 className="text-xl font-bold text-gray-900 hover:text-indigo-600 transition-colors duration-200">
+                  {blog.title}
+                </h2>
+
+                {/* Blog Summary */}
+                <p className="text-gray-700 mt-4 text-sm">{blog.summary}</p>
+
+                {/* Meta Info */}
+                <div className="mt-6 flex items-center space-x-2 text-sm text-gray-500">
+                  <span>By: {blog.author}</span>
+                  <span>•</span>
+                  <span>{new Date(blog.createdAt).toLocaleDateString()}</span>
+                  <span>•</span>
+                  <span>{blog.readTime} min read</span>
+                </div>
+
+                {/* Tags */}
+                <div className="mt-4">
+                  {blog.tags.map((tag, index) => (
+                    <span
+                      key={index}
+                      className="inline-block bg-indigo-200 text-indigo-800 text-xs px-2 py-1 rounded-full mr-2 mb-2"
+                    >
+                      {tag}
+                    </span>
+                  ))}
+                </div>
+
+                {/* Likes and Views */}
+                <div className="mt-6 flex justify-between items-center">
+                  <div className="flex items-center space-x-2 text-gray-500">
+                    <span className="flex items-center">👍 {blog.upVotes}</span>
+                    <span className="flex items-center">
+                      👎 {blog.downVotes}
+                    </span>
+                  </div>
+                  <div className="text-gray-500">{blog.views} Views</div>
+                </div>
+              </div>
+            </div>
+          ))}
